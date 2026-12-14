@@ -85,17 +85,17 @@ function drawFace(ctx, base) {
   ctx.imageSmoothingEnabled = true
 }
 
-// Crop each shot independently. The wide shots show the setting, the tight
-// ones keep the eyes near the upper third of the glass.
 const scenes = [
-  { id:'hello', lines:['Hello!', 'Lol, you got hacked!'], crop:[81,81,304] },
-  { id:'summon', lines:['To me,', 'my developer!'], suit:true, crop:[78,147,520] },
-  { id:'day', lines:['I can do this', 'all day.'], crop:[31,70,405] },
-  { id:'root', lines:['Hell answers to me.', 'For I am… root.'], suit:true, crop:[147,203,375], dramatic:true },
-  { id:'assemble', lines:['Team…', 'ASSEMBLE!'], suit:true, crop:[5,107,680] },
-  { id:'power', lines:['With great power…', 'comes great responsibility.'], comic:true },
-  { id:'smash', lines:['Developers…', 'SMASH!'], comic:true },
-  { id:'inevitable', lines:['I am inevitable.', 'So is tech debt.'], comic:true },
+  { id:'hello', lines:['Hello!', 'Lol, you got hacked!'], src:'/apple-park.jpg', crop:[81,81,304] },
+  { id:'summon', lines:['To me,', 'my developer!'] },
+  { id:'day', lines:['I can do this', 'all day.'] },
+  { id:'root', lines:['Hell answers to me.', 'For I am… root.'] },
+  { id:'assemble', lines:['Team…', 'ASSEMBLE!'] },
+  { id:'power', lines:['With great power…', 'comes great responsibility.'] },
+  { id:'smash', lines:['Developers…', 'SMASH!'] },
+  { id:'inevitable', lines:['I am inevitable.', 'So is tech debt.'] },
+  { id:'developer', lines:['My turn.', 'I am a developer.'] },
+  { id:'t3-code', lines:['One more thing…', 'Try T3 Code.'] },
 ]
 
 function scenePicker() {
@@ -109,17 +109,10 @@ function scenePicker() {
   }
 }
 
-function drawPortrait(ctx, {photo, crop, dramatic}, visible) {
+function drawStill(ctx, {photo, crop}, visible) {
   const [x,y,w] = crop ?? [0,0,W]
   const height = H*visible
   ctx.drawImage(photo, x,y,w,w*height/W, 0,0,W,height)
-  if (dramatic) {
-    const vignette = ctx.createRadialGradient(W/2,120,34,W/2,120,210)
-    vignette.addColorStop(0,'#02172100')
-    vignette.addColorStop(1,'#030b23dd')
-    ctx.fillStyle = vignette
-    ctx.fillRect(0,0,W,height)
-  }
   if (visible < 1) {
     ctx.fillStyle = '#78ffac'
     ctx.fillRect(0, height, W, 4)
@@ -135,7 +128,7 @@ function render(ctx, base, scene, ms) {
     staticBands(ctx, Math.max(.07,1-(ms-runeAt)/125,1-Math.abs(ms-revealAt)/160), ms)
   }
   if (ms >= revealAt && ms < restoreAt) {
-    drawPortrait(ctx,scene,Math.min(1,(ms-revealAt)/(firstAt-revealAt)))
+    drawStill(ctx,scene,Math.min(1,(ms-revealAt)/(firstAt-revealAt)))
   }
   ctx.fillStyle = '#09132b1a'
   for (let y=0; y<H; y+=6) ctx.fillRect(0,y,W,2)
@@ -147,16 +140,13 @@ export function installTakeover(button, reduced) {
   const layer = rig.querySelector('.interference')
   const ctx = layer.getContext('2d')
   const bubble = button.querySelector('.speech')
-  const park = new Image(), suit = new Image()
-  park.src = '/apple-park.jpg'
-  suit.src = '/nachiketh-reddy.jpg'
   const pick = scenePicker()
   let visible = false, timer, frame, shake, voice, queued
 
   function prepare() {
     const scene = pick()
-    const photo = scene.comic ? new Image() : scene.suit ? suit : park
-    if (scene.comic) photo.src = '/scenes/' + scene.id + '.webp'
+    const photo = new Image()
+    photo.src = scene.src ?? '/scenes/' + scene.id + '.webp'
     return {...scene, photo, audio:new Audio('/voice/' + scene.id + '.mp3')}
   }
 
