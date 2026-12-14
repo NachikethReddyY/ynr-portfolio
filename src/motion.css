@@ -70,14 +70,6 @@
   transform:translateY(-7px) skewX(-22deg) rotate(45deg);
 }
 @keyframes say-hi { from { opacity:0; transform:scale(.65) } }
-@media(max-width:760px) {
-  .speech { font-size:15px; padding:.4em .6em; border-width:2px; box-shadow:2px 2px #131625 }
-  .speech::after { border-width:0 2px 2px 0 }
-}
-@media(max-width:760px) and (max-height:760px) {
-  .speech { font-size:13px; bottom:76%; max-width:min(108px, 48vw - 21%) }
-  .speech::after { left:6px; width:12px; height:12px; transform:translateY(-5px) skewX(-22deg) rotate(45deg) }
-}
 .computer:has(.interference:not([hidden])) .speech:empty + .note {
   visibility:visible;
   color:#038448;
@@ -96,12 +88,20 @@
 }
 .speech[data-scene=inevitable] { background:#ede1ff }
 .speech[data-scene=power] { background:#e4efff }
+@media(min-width:761px) and (max-width:960px) {
+  .speech { left:62%; font-size:15px }
+  .speech::after { left:23% }
+}
 @media(max-width:760px) {
-  .speech { left:64%; max-width:min(10em, 47vw - 14%); bottom:81%; font-size:clamp(13px,3.75vw,16px) }
-  .speech::after { left:18% }
+  .speech {
+    left:64%; max-width:min(10em, 47vw - 14%); bottom:81%; font-size:clamp(13px,3.75vw,16px);
+    padding:.4em .6em; border-width:2px; box-shadow:2px 2px #131625;
+  }
+  .speech::after { left:18%; border-width:0 2px 2px 0 }
 }
 @media(max-width:760px) and (max-height:760px) {
   .speech { bottom:78%; font-size:13px }
+  .speech::after { width:12px; height:12px; transform:translateY(-5px) skewX(-22deg) rotate(45deg) }
 }
 @media(prefers-reduced-motion:no-preference) {
   .load-glitch {
