@@ -4,7 +4,7 @@ import { createRootRoute, createRoute, createRouter, RouterProvider, Link, Outle
 import '../fonts.css'
 import '../style.css'
 import { Home } from './Home'
-import { Exploration, Refresh, Orbs } from './Navigation'
+import { Exploration, Refresh, LoadGlitch } from './Navigation'
 import { WorkPage } from './Work'
 import { AboutPage } from './About'
 import { AIPage } from './AI'
@@ -23,7 +23,7 @@ function Layout() {
     <a className="skip" href="#main">Skip to content</a>
     <Refresh/>
     <Exploration>
-    <div key={path} className="route-orbs"><Orbs/></div>
+    <LoadGlitch key={path}/>
     <main id="main" tabIndex={-1}>
       <Outlet />
     </main>
@@ -44,5 +44,5 @@ const routes = [
   ['/', Home], ['/work', WorkPage], ['/about', AboutPage],
   ['/ai', AIPage], ['/writing', WritingPage], ['/writing/$slug', ArticlePage],
 ].map(([path,component]) => createRoute({ getParentRoute:() => root, path, component }))
-const router = createRouter({ routeTree:root.addChildren(routes), scrollRestoration:true, defaultPendingComponent:Orbs })
+const router = createRouter({ routeTree:root.addChildren(routes), scrollRestoration:true, defaultPendingComponent:LoadGlitch })
 createRoot(document.getElementById('root')).render(<RouterProvider router={router}/>)

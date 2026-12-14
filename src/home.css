@@ -45,44 +45,38 @@
   .place { font-size:18px }
 }
 @media(max-width:760px) {
-  .hero-screen .hero { padding:clamp(16px,2.8svh,32px) 6% 8px; gap:clamp(23px,3.6svh,40px) }
-  .hero-screen h1 { font-size:clamp(56px,min(16.5vw,8svh),100px); margin-block:18px 22px }
-  .hero-screen .description { font-size:clamp(16px,4.3vw,20px) }
-  .hero-screen .drawing { width:min(92%,35svh,435px) }
-  .hero-screen .actions { margin-top:22px }
-  .harbour { padding-bottom:18px; grid-template-columns:1fr auto }
-  .radar { width:clamp(64px,9.6svh,80px) }
+  .hero-screen { padding-bottom:var(--dock-space) }
+  .hero-screen .hero { padding:22px 5% 12px; gap:clamp(14px,2.6svh,28px); justify-items:center }
+  .hero-screen .drawing { grid-row:1; width:min(100%,46svh,430px) }
+  .hero-screen .intro { text-align:center }
+  .hero-screen h1 { font-size:min(10.1vw,61px); margin:14px 0 16px; white-space:nowrap }
+  .hero-screen h1 br { display:none }
+  .hero-screen .status,.hero-screen .actions { justify-content:center }
+  .hero-screen .status { margin:0; font-size:12px }
+  .hero-screen .description { font-size:clamp(15px,4.2vw,19px); max-width:22em; line-height:1.48; text-wrap:balance }
+  .hero-screen .actions { margin-top:20px }
+  .harbour { grid-template-columns:1fr auto; padding-block:8px }
+  .radar { width:clamp(58px,8.4svh,78px) }
   .map-link { gap:10px }
   .place span,.place small { font-size:10px }
   .skyline { display:none }
   .explore { padding:10px 0; align-self:center; font-size:11px; gap:7px }
 }
 @media(max-width:760px) and (max-height:760px) {
-  .hero-screen .hero { padding-block:12px 4px; gap:18px }
-  .hero-screen h1 { margin-block:13px 16px }
-  .hero-screen .actions { margin-top:16px }
-  .hero-screen .drawing { width:min(78%,30svh) }
-  .harbour { padding-bottom:12px }
-}
-@media(max-width:360px) {
-  .explore span { position:absolute; clip-path:inset(50%) }
-  .explore { padding-inline:16px }
-}
-
-@media(max-width:760px) and (max-height:700px) {
+  .hero-screen .hero { gap:12px; padding-block:19px 8px }
+  .hero-screen .drawing { width:min(100%,40svh) }
+  .hero-screen h1 { margin-block:10px 12px }
   .hero-screen .description { font-size:clamp(14px,4.2vw,16px) }
-  .hero-screen .note { font-size:14px; top:-8%; right:-6% }
-  .hero-screen .note svg { width:54%; left:3% }
+  .hero-screen .actions { margin-top:14px }
+  .harbour { padding-block:4px }
 }
 @media(max-width:760px) and (max-height:630px) {
-  :root { --header-height:104px }
-  .hero-screen h1 { font-size:clamp(48px,8svh,54px); margin-block:10px 13px }
-  .hero-screen .hero { gap:14px; padding-block:10px 2px }
-  .hero-screen .description { font-size:14px; line-height:1.5 }
-  .hero-screen .drawing { width:min(74%,26svh) }
-  .hero-screen .actions { margin-top:12px }
-  .radar { width:55px }
-  .harbour { padding-bottom:8px }
+  .hero-screen .drawing { width:min(100%,36svh) }
+  .hero-screen .hero { padding-top:12px }
+  .hero-screen .status,.explore span { display:none }
+  .hero-screen h1 { margin-top:0 }
+  .radar { width:48px }
+  .explore { padding-inline:16px }
 }
 @media(min-width:761px) and (max-height:680px) {
   :root { --header-height:90px }

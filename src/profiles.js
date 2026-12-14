@@ -6,4 +6,3 @@ export const profiles = [
   { name: 'X', href: 'https://x.com/Nachikethreddyy', brand: faXTwitter },
   { name: 'Email', href: 'mailto:' + email },
 ]
-

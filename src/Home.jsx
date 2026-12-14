@@ -55,7 +55,7 @@ export function Home() {
       <div className="hero">
       <div className="intro">
         <p className="status"><span/>Available for work</p>
-        <h1>Nachiketh<br/><span className="surname">Reddy</span><span className="period">.</span></h1>
+        <h1>Nachiketh <br/><span className="surname">Reddy</span><span className="period">.</span></h1>
         <p className="description">Frontend developer &amp; aspiring <strong>AI engineer<svg aria-hidden="true" viewBox="0 0 132 12" preserveAspectRatio="none"><path d="M2 9Q42 0 130 5Q67 4 32 10" /></svg></strong> <br className="wide"/>building small tools for everyday problems.</p>
         <div className="actions">
           <Link className="pill primary" to="/work">View work <ArrowUpRight /></Link>

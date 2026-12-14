@@ -91,3 +91,31 @@
   50% { translate:1px 0; clip-path:none }
   75% { translate:-1px -1px; filter:drop-shadow(3px 0 #12e977) }
 }
+.speech[data-scene=smash][data-line="1"] {
+  font-size:clamp(18px,2vw,30px); background:#baff52; transform:rotate(4deg);
+}
+.speech[data-scene=inevitable] { background:#ede1ff }
+.speech[data-scene=power] { background:#e4efff }
+@media(max-width:760px) {
+  .speech { left:64%; max-width:min(10em, 47vw - 14%); bottom:81%; font-size:clamp(13px,3.75vw,16px) }
+  .speech::after { left:18% }
+}
+@media(max-width:760px) and (max-height:760px) {
+  .speech { bottom:78%; font-size:13px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .load-glitch {
+    position:fixed; inset:0; z-index:15; pointer-events:none;
+    background:repeating-linear-gradient(transparent 0 3px,#0e904f33 3px 4px);
+    animation:clear-signal .38s ease-out both;
+  }
+  .load-glitch::before,.load-glitch::after {
+    content:''; position:absolute; inset:0; background:#26ee7c28;
+    backdrop-filter:saturate(180%) contrast(1.2);
+    clip-path:polygon(0 9%,100% 9%,100% 11%,0 11%,0 32%,100% 32%,100% 39%,0 39%,0 63%,100% 63%,100% 64%,0 64%,0 82%,100% 82%,100% 85%,0 85%);
+    animation:jump-signal .32s steps(5) both;
+  }
+  .load-glitch::after { animation-direction:reverse; background:#1db2fb23; transform:scaleY(-1) }
+  @keyframes clear-signal { from { opacity:1 } to { opacity:0; visibility:hidden } }
+  @keyframes jump-signal { from { translate:0 -12% } to { translate:0 12% } }
+}

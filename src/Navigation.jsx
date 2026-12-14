@@ -1,6 +1,6 @@
 import { createContext, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
-import { ArrowUpRight, BookOpen, Check, Cpu, CornerDownLeft, Folder, House, Mail, Moon, Search, Sun, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Check, Cpu, CornerDownLeft, Folder, House, Mail, Menu, Moon, Search, Sun, UserRound, X } from 'lucide-react'
 import { Player } from './Player'
 import { articles } from './Writing'
 import { profiles } from './profiles'
@@ -109,6 +109,7 @@ function useVisited(section) {
 }
 
 function Header({visited}) {
+  const menu = useRef(null)
   const [dark,setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [open,setOpen] = useState(false)
   useEffect(() => {
@@ -116,6 +117,7 @@ function Header({visited}) {
       if (e.target.closest?.('.photo-viewer')) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        menu.current.hidePopover?.()
         setOpen(current => !current)
       }
     }
@@ -137,17 +139,33 @@ function Header({visited}) {
       <a className="talk" href="#contact">Contact <ArrowUpRight size={15}/></a>
     </nav>
     <div className="utilities">
-      <button className="index-key" title="Open index (⌘K or Ctrl+K)" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <Search size={19}/><span className="sr-only">Search index</span>
-      </button>
-      <button className="theme" onClick={changeTheme} aria-label={themeLabel} title={themeLabel}>{dark ? <Sun size={20}/> : <Moon size={19}/>}</button>
+      <div className="quick-actions">
+        <button className="theme" onClick={changeTheme} aria-label={themeLabel} title={themeLabel}>{dark ? <Sun size={20}/> : <Moon size={19}/>}</button>
+        <button className="index-key" title="Open index (⌘K or Ctrl+K)" onClick={() => setOpen(true)} aria-haspopup="dialog">
+          <Search size={19}/><span className="sr-only">Search index</span>
+        </button>
+        <button className="menu-key" popoverTarget="phone-menu" aria-label="Menu">
+          <Menu size={18}/><X size={18}/>
+        </button>
+      </div>
+      <nav id="phone-menu" popover="auto" aria-label="Portfolio" ref={menu}
+        onClick={event => { if (event.target.closest('a')) menu.current.hidePopover() }}>
+        {pages.map(({label,to,icon:Icon}) =>
+          <Link key={to} to={to} activeOptions={{exact:to==='/'}}><Icon size={19}/>{label}</Link>
+        )}
+        <a href="#contact"><Mail size={19}/>Contact</a>
+      </nav>
       <Player onOpen={() => setOpen(true)}/>
     </div>
     {open && <Index close={() => setOpen(false)} visited={visited}/>}
   </header>
 }
 
-export function Orbs() {
+export function LoadGlitch() {
+  return <div className="load-glitch" aria-hidden="true"/>
+}
+
+function Orbs() {
   return <div className="orbs" aria-hidden="true"><i/><i/><i/></div>
 }
 
@@ -188,6 +206,7 @@ export function Refresh() {
     return () => { handlers.abort(); clearTimeout(timer) }
   }, [])
   return <div className={'refresh' + (loading ? ' loading' : '')} style={{height:loading ? 80 : pull}}>
+    {loading && <LoadGlitch/>}
     {(pull > 0 || loading) && <div><Orbs/>{loading ? 'Refreshing…' : pull >= 70 ? 'Release to refresh' : 'Pull to refresh'}</div>}
   </div>
 }
