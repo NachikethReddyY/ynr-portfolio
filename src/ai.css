@@ -1,0 +1,26 @@
+.ai-page .lab-window { border:1px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:0 15px 42px #1016320c; overflow:hidden; margin-bottom:clamp(54px,7vw,90px) }
+.lab-bar { position:relative; text-align:center; background:var(--soft); border-bottom:1px solid var(--line); padding:16px; font:500 13px var(--mono); color:var(--muted) }
+.lab-bar i { position:absolute; left:20px; top:calc(50% - 6px); width:12px; height:12px; border-radius:50%; background:#ff5c59; box-shadow:20px 0 #ffbc31,40px 0 #29c942 }
+.lab-body { display:grid; grid-template-columns:1.2fr 1fr; gap:4vw; padding:clamp(24px,4vw,60px) }
+.lab-stage { display:flex; flex-direction:column; align-items:start; gap:28px }
+.lab-stage [role=group] { display:flex; background:var(--soft); border-radius:10px; padding:4px }
+.lab-stage button { padding:8px 17px; font-size:15px; font-weight:550; border-radius:7px }
+.lab-stage button[aria-pressed=true] { background:var(--surface); box-shadow:0 1px 4px #0002; color:var(--blue) }
+.lab-stage h2 { font-size:clamp(26px,2.7vw,37px); margin-bottom:16px }
+.lab-stage p,.lab-row p { line-height:1.65; color:var(--muted); font-size:clamp(16px,1.36vw,19px); letter-spacing:-.015em }
+.ai-page a { display:inline-flex; gap:6px; align-items:center; font-weight:620; color:var(--blue); margin-right:18px }
+.ai-page a:hover { text-decoration:underline }
+.lab-stage a { margin-top:auto }
+.lab-example { background: radial-gradient(#afbaff2b 1px, transparent 1px) center/16px 16px,#131629; color:#aabfff; padding:clamp(26px,3vw,42px); display:flex; flex-direction:column; justify-content:center; border-radius:12px; font:16px/1.6 var(--mono) }
+.lab-example p { margin-top:8px; color:#f6f6ff; animation:enter .35s ease-out }
+.lab-example svg { margin-bottom:32px }
+.lab-row { display:grid; grid-template-columns:1fr 1.45fr; gap:20px; padding-top:36px; border-top:1px solid var(--line); margin-top:36px }
+.lab-row h3 { font-size:clamp(23px,2.3vw,34px); letter-spacing:-.04em }
+.lab-row a { margin-top:18px }
+@media(max-width:800px) {
+  .lab-body,.lab-row { grid-template-columns:1fr }
+  .lab-body { gap:26px; padding:20px }
+  .lab-stage button { font-size:14px; padding:8px 12px }
+  .lab-bar i { display:none }
+  .lab-bar { font-size:11px }
+}

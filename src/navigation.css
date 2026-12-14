@@ -1,0 +1,66 @@
+#top {
+  display:flex; width:calc(100% - var(--gutter) * 2); max-width:none;
+  height:var(--header-height); gap:clamp(30px,5vw,96px);
+  border-bottom:1px solid var(--line);
+}
+#top nav { margin-right:auto; gap:clamp(24px,2.5vw,42px); font-weight:550 }
+#top nav a { display:inline-flex; align-items:center; gap:3px }
+.utilities,.index-key,.theme,.spot-query,.spot-list a,.spot-progress,.refresh>div,.orbs { display:flex; align-items:center }
+.utilities { gap:4px }
+.index-key,.theme { justify-content:center; border-radius:10px; height:42px; width:42px; transition:background .18s,color .18s }
+.theme:hover,.index-key:hover { color:var(--blue); background:var(--soft) }
+.spotlight { margin: min(14vh,140px) auto auto; width:min(92%,580px); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:20px; box-shadow:0 25px 100px #0b0d2744 }
+.spotlight::backdrop { background:#0b0d273d; backdrop-filter:blur(6px) }
+.spotlight[open] { animation:enter .2s ease-out }
+.spot-query { border-bottom:1px solid var(--line); padding:18px 20px; gap:14px }
+.spot-query input { flex:1; width:0; background:transparent; outline:none; color:var(--ink); font:500 18px Geist,sans-serif; border:0 }
+.spot-query button { padding:4px }
+.spot-list { padding:8px; max-height:min(52vh,430px); overflow:auto; overscroll-behavior:contain }
+.spot-list a { padding:12px 14px; font-size:15px; font-weight:500; gap:14px; border-radius:10px }
+.spot-list a span { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.spot-list a:focus-visible { outline-offset:-2px }
+.spot-list a.chosen { background:#284efa; color:white }
+.spot-list a:not(.chosen) svg:last-child { visibility:hidden }
+.spot-list p { padding:24px 12px }
+.spot-progress { gap:4px; font:12px var(--mono); padding:14px 20px; border-top:1px solid var(--line); color:var(--muted) }
+.spot-progress i { width:9px; height:9px; background:var(--line) }
+.spot-progress .visited { background:var(--blue) }
+.spot-progress i:last-of-type { margin-right:7px }
+.orbs { gap:6px; justify-content:center }
+.orbs i { width:9px; height:9px; background:var(--blue); border-radius:50%; animation:lift .65s infinite alternate ease-in-out }
+.orbs i:nth-child(2) { animation-delay:-.25s }
+.orbs i:nth-child(3) { animation-delay:-.5s }
+.refresh { overflow:hidden; display:grid; place-items:end center; background:var(--soft); user-select:none }
+.refresh>div { gap:14px; height:64px; font:13px var(--mono) }
+.refresh.loading { transition:height .15s }
+.route-orbs { position:fixed; z-index:5; top:10px; left:50%; pointer-events:none; transform:translateX(-50%); animation:disappear .65s both }
+@keyframes disappear { 0%,55% { opacity:1 } 100% { opacity:0; visibility:hidden } }
+@keyframes lift { from { transform:translateY(4px) } to { transform:translateY(-5px) } }
+@media(max-width:1100px) {
+  #top nav { gap:20px }
+  #top { gap:34px }
+}
+@media(max-width:960px) {
+  #top { flex-wrap:wrap; gap:0; justify-content:space-between; padding-top:5px; align-content:space-evenly }
+  #top nav { order:3; width:100%; justify-content:space-between; gap:6px; font-size:15px }
+  #top nav a[aria-current]::after { bottom:0 }
+}
+@media(max-width:670px) {
+  #top nav { font-size:14px }
+  .index-key,.theme { width:36px }
+  .utilities { gap:2px }
+  #top nav .talk svg { display:none }
+}
+@media(max-width:400px) {
+  #top nav { font-size:13px }
+  #top nav a:first-child { display:none }
+  .spot-score { display:none }
+}
+@media(prefers-reduced-motion: reduce) {
+  .route-orbs { display:none }
+}
+.crown { position:absolute; width:17%; left:45%; top:-3.5%; transform:rotate(5deg); pointer-events:none }
+.reward { position:fixed; z-index:6; bottom:24px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; text-align:center; background:var(--ink); color:var(--paper); font:500 13px/1.5 var(--mono); padding:13px 20px; border-radius:15px; box-shadow:0 3px 22px #1111; pointer-events:none; animation:prize .4s ease-out }
+@keyframes prize { from { opacity:0; transform:translate(-50%,14px) } }
+
+.spot-score { margin-left:auto }

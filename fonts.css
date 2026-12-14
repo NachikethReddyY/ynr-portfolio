@@ -1,0 +1,7 @@
+@import 'geist/css/sans.css';
+@import 'geist/css/mono.css';
+@font-face {
+  font-family: 'Geist Pixel Square';
+  src: url('geist/fonts/geist-pixel/GeistPixel-Square.woff2') format('woff2');
+  font-display: swap;
+}
