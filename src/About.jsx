@@ -1,11 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { AppWindow, ArrowRight, ArrowUpRight, BrainCircuit, Code2, Database, Grid2X2, List, Monitor } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Grid2X2, List, Monitor, Search, X } from 'lucide-react'
 import './profile.css'
 
 const folders = [
   {
-    name: 'Frontend', icon: Code2,
+    name: 'Daily tools',
+    items: [
+      ['VS Code', 'apps/vscode', 'Editing code across web and Python projects.'],
+      ['Ghostty', 'apps/ghostty', 'Running commands in a native terminal.'],
+      ['T3 Code', 'apps/t3-code', 'Working with coding agents across projects.'],
+      ['Codex', 'apps/codex', 'Implementing changes and reviewing code.'],
+      ['Xcode', 'apps/xcode', 'Building and debugging native apps.'],
+      ['LM Studio', 'apps/lmstudio', 'Trying different language models on my Mac.'],
+      ['OrbStack', 'apps/orbstack', 'Running Linux containers on macOS.'],
+      ['Git', 'git', 'Tracking changes and collaborating on branches.'],
+    ],
+  },
+  {
+    name: 'Frontend',
     items: [
       ['TypeScript', 'typescript', 'Sharing types between a web app and its API.'],
       ['React', 'react', 'Building interfaces, including this portfolio.'],
@@ -18,7 +31,7 @@ const folders = [
     ],
   },
   {
-    name: 'Backend', icon: Database,
+    name: 'Backend',
     items: [
       ['Node.js', 'nodedotjs', 'Running JavaScript on the server.'],
       ['Express', 'express', 'Building HTTP APIs.'],
@@ -31,7 +44,7 @@ const folders = [
     ],
   },
   {
-    name: 'AI & Apple', icon: BrainCircuit,
+    name: 'AI & Apple',
     items: [
       ['Python', 'python', 'Preparing training data and running model experiments.'],
       ['MLX', 'apps/mlx', 'Fine-tuning language models on Apple silicon.'],
@@ -41,19 +54,6 @@ const folders = [
       ['SwiftUI', 'apps/swiftui', 'Designing interfaces for Apple devices.'],
       ['Foundation Models', 'apps/foundationmodels', 'Exploring on-device text generation.'],
       ['Claude Code', 'claudecode', 'Working with a coding agent in the terminal.'],
-    ],
-  },
-  {
-    name: 'Daily tools', icon: AppWindow,
-    items: [
-      ['VS Code', 'apps/vscode', 'Editing code across web and Python projects.'],
-      ['Ghostty', 'apps/ghostty', 'Running commands in a native terminal.'],
-      ['T3 Code', 'apps/t3-code', 'Working with coding agents across projects.'],
-      ['Codex', 'apps/codex', 'Implementing changes and reviewing code.'],
-      ['Xcode', 'apps/xcode', 'Building and debugging native apps.'],
-      ['LM Studio', 'apps/lmstudio', 'Trying different language models on my Mac.'],
-      ['OrbStack', 'apps/orbstack', 'Running Linux containers on macOS.'],
-      ['Git', 'git', 'Tracking changes and collaborating on branches.'],
     ],
   },
 ]
@@ -70,7 +70,7 @@ const background = [
       {
         title: 'Agni Bot', role: 'Team project',
         detail: 'I built streaming replies and shared tasks for a self-hosted AI chat app, then worked on how agents recall past conversations.',
-        href: 'https://github.com/AgniAnt/AgniBot',
+        to: '/work/agni-bot',
       },
       {
         title: 'Ultra Mac', role: 'Personal project',
@@ -111,103 +111,125 @@ const background = [
   },
 ]
 
-const stack = [
-  { area: 'Web apps', tools: ['TypeScript','React','Node.js','PostgreSQL'], project: 'LearnSlop', href:'https://github.com/NachikethReddyY/ay2627s2-cicdp-nachiketh' },
-  { area: 'Local AI', tools: ['Python','MLX','LM Studio','Ollama'], project: 'Qwen fine-tuning', href:'https://github.com/NachikethReddyY/qwen3-distill' },
-  { area: 'Apple apps', tools: ['Swift','SwiftUI','Core ML','Xcode'], project: 'Core ML workshop', href:'https://github.com/NachikethReddyY/CoreML-Workshop' },
-]
-const toolsByName = new Map(folders.flatMap(folder => folder.items.map(([name, icon]) => [name, icon])))
-
-function toolIcon(icon) {
-  return '/icons/' + icon + (icon.startsWith('apps/') ? '-small.webp' : '.svg')
-}
+const tools = folders.flatMap(folder => folder.items.map(([name, icon, description]) => ({
+  name, description, category:folder.name,
+  src:'/icons/' + icon + (icon.startsWith('apps/') ? '-small.webp' : '.svg'),
+})))
 
 export function Background() {
+  const [active, setActive] = useState(0)
+  const tabs = useRef(null)
+  function changeTab(event) {
+    const last = background.length - 1
+    const next = {
+      ArrowLeft: active === 0 ? last : active - 1,
+      ArrowRight: active === last ? 0 : active + 1,
+      Home: 0, End: last,
+    }[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    setActive(next)
+    tabs.current.children[next].focus()
+  }
   return <section className="background" aria-labelledby="background-heading">
-    <h2 id="background-heading">My background</h2>
-    {background.map(group => <section key={group.title} className="history-group">
-      <h3>{group.title}</h3>
-      <ul>{group.items.map(({title,role,detail,href}) => <li key={title}>
-        <a href={href} target="_blank" rel="noopener noreferrer">
-          <div><h4>{title}</h4><span>{role}</span></div>
-          <p>{detail}</p>
-          <ArrowUpRight aria-hidden="true" size={19}/>
-        </a>
-      </li>)}</ul>
-    </section>)}
-    <a className="profile-ai" href="https://www.linkedin.com/in/nachikethreddyy/details/certifications/" target="_blank" rel="noopener noreferrer">
-      Certifications on LinkedIn <ArrowUpRight aria-hidden="true" />
-    </a>
+    <div className="history-heading">
+      <h2 id="background-heading">My background</h2>
+      <div className="history-tabs" role="tablist" aria-labelledby="background-heading" ref={tabs} onKeyDown={changeTab}>
+        {background.map(({title},i) =>
+          <button key={title} role="tab" type="button" id={'tab-'+i} aria-controls={'panel-'+i}
+            aria-selected={active===i} tabIndex={active===i ? 0 : -1} onClick={()=>setActive(i)}>
+            {title}
+          </button>)}
+      </div>
+    </div>
+    {background.map(({title,items},i) =>
+      <div className="history-group" key={title} role="tabpanel" id={'panel-'+i} aria-labelledby={'tab-'+i} hidden={i!==active}>
+        <ul>{items.map(({title,role,detail,href,to}) => {
+          const content = <>
+            <span>{role}</span>
+            <div><h3>{title}</h3><p>{detail}</p></div>
+            {to ? <ArrowRight size={19}/> : <ArrowUpRight size={19}/>}
+          </>
+          return <li key={title}>{to ? <Link to={to}>{content}</Link>
+            : <a href={href} target="_blank" rel="noopener noreferrer">{content}</a>}</li>
+        })}</ul>
+        {title==='Education' &&
+          <a className="profile-ai" href="https://www.linkedin.com/in/nachikethreddyy/details/certifications/" target="_blank" rel="noopener noreferrer">
+            Certifications on LinkedIn <ArrowUpRight aria-hidden="true" />
+          </a>}
+      </div>)}
   </section>
 }
 
 export function CoreStack() {
+  const [category, setCategory] = useState('All')
+  const [query, setQuery] = useState('')
+  const [selection, setSelection] = useState(null)
+  const [list, setList] = useState(false)
+  const input = useRef(null)
+  const results = useRef(null)
+  const status = useRef(null)
+  useEffect(() => {
+    if (selection && !list) status.current.scrollIntoView({block:'nearest'})
+  }, [selection, list])
+  const term = query.toLowerCase().trim()
+  const matches = tools.filter(tool =>
+    (category === 'All' || tool.category === category) &&
+    [tool.name, tool.category, tool.description].some(text => text.toLowerCase().includes(term))
+  )
+
+  function filter(value, group) {
+    setQuery(value)
+    setCategory(group)
+    setSelection(null)
+    results.current.scrollTop = 0
+  }
+  function clear(group = category) {
+    filter('', group)
+    input.current.focus()
+  }
+
   return <section className="core-stack" aria-labelledby="stack-title">
     <h2 id="stack-title">Core stack</h2>
-    {stack.map(({area,tools,project,href}) => <div className="stack-row" key={area}>
-      <h3>{area}</h3>
-      <ul>
-        {tools.map(name => <li key={name}>
-          <img src={toolIcon(toolsByName.get(name))} alt="" width="26" height="26" loading="lazy" />{name}
-        </li>)}
-      </ul>
-      <a href={href} target="_blank" rel="noopener noreferrer">{project} <ArrowUpRight aria-hidden="true" size={16}/></a>
-    </div>)}
-    <details className="all-tools">
-      <summary>Explore my full toolkit <span aria-hidden="true"/></summary>
-      <Toolbox />
-    </details>
-  </section>
-}
-
-function Toolbox() {
-  const [folder, setFolder] = useState(folders[0])
-  const [list, setList] = useState(false)
-  const [selection, setSelection] = useState(null)
-
-  return (
-    <section className="toolbox" aria-labelledby="toolbox-title">
-      <div className="toolbox-bar">
-        <span className="toolbox-lights" aria-hidden="true"><i /><i /><i /></span>
-        <h2 id="toolbox-title">My toolkit</h2>
-        <div role="group" aria-label="View options">
-          <button type="button" aria-pressed={!list} onClick={() => setList(false)} aria-label="Icon view"><Grid2X2 /></button>
-          <button type="button" aria-pressed={list} onClick={() => setList(true)} aria-label="List view"><List /></button>
-        </div>
+    <div className="stack-launcher">
+      <div className="stack-search">
+        <Search aria-hidden="true" size={23}/>
+        <input type="search" aria-label="Search stack" placeholder="Stack" ref={input} value={query}
+          onChange={e=>filter(e.target.value,category)}
+          onKeyDown={e=>{
+            if (e.key==='Escape') { e.preventDefault(); clear() }
+            if (e.key==='Enter' && matches.length) results.current.querySelector('button')?.focus()
+          }}/>
+        {query && <button type="button" onClick={()=>clear()} aria-label="Clear search"><X size={18}/></button>}
+        <button type="button" aria-label={list ? 'Show grid' : 'Show list'} title={list ? 'Show grid' : 'Show list'}
+          onClick={()=>{setList(!list); results.current.scrollTop=0}}>
+          {list ? <Grid2X2 size={20}/> : <List size={21}/>}
+        </button>
       </div>
-      <div className="toolbox-body">
-        <div className="toolbox-folders" role="group" aria-label="Tool categories">
-          {folders.map((item) => (
-            <button key={item.name} type="button" aria-pressed={folder === item}
-              onClick={() => { setFolder(item); setSelection(null) }}>
-              <item.icon aria-hidden="true" />{item.name}
-            </button>
-          ))}
+      <div className="toolbox">
+        <div className="toolbox-folders" role="group" aria-label="Stack categories">
+          {['All', ...folders.map(folder=>folder.name)].map(name =>
+            <button key={name} type="button" aria-pressed={category===name} onClick={()=>filter(query,name)}>{name}</button>)}
         </div>
-        <ul className={list ? 'toolbox-list' : 'toolbox-grid'} aria-label={folder.name}>
-          {folder.items.map((item, index) => {
-            const [name, icon, description] = item
-            const appIcon = icon.startsWith('apps/')
-            return (
-              <li key={icon} style={{ '--order': index }}>
-                <button type="button" aria-pressed={selection === item}
-                  onClick={() => setSelection(selection === item ? null : item)}>
-                  <img className={appIcon ? 'tool-app' : 'tool-brand'} alt=""
-                    src={toolIcon(icon)} />
-                  <span>{name}</span>
-                  {list && <small>{description}</small>}
+        <div className="toolbox-body" ref={results}>
+          {matches.length ? <ul className={list ? 'toolbox-list' : 'toolbox-grid'} aria-label="Stack results">
+            {matches.map((item,i) =>
+              <li key={item.name} style={{'--order':Math.min(i,7)}}>
+                <button type="button" aria-pressed={selection===item} onClick={()=>setSelection(selection===item ? null : item)}>
+                  <img alt="" className={item.src.endsWith('.webp') ? 'tool-app' : 'tool-brand'} src={item.src} loading="lazy"/>
+                  <span>{item.name}</span>
+                  {list && <small>{item.description}</small>}
                 </button>
-              </li>
-            )
-          })}
-        </ul>
+              </li>)}
+          </ul> : <div className="toolbox-empty">No tools found. <button type="button" onClick={()=>clear('All')}>Show all tools</button></div>}
+        </div>
+        <div className="toolbox-status" ref={status} role="status">
+          {selection ? <span><b>{selection.name}</b> · {selection.description}</span> :
+            <span>{matches.length} {matches.length===1 ? 'tool' : 'tools'}{matches.length>0 && !list && ' · Select a tool to see how I use it'}</span>}
+        </div>
       </div>
-      <div className="toolbox-status" role="status">
-        {selection ? <span><b>{selection[0]}</b> · {selection[2]}</span> :
-          <span>{folder.name} · {folder.items.length} items{!list && ' · Select an icon to see how I use it'}</span>}
-      </div>
-    </section>
-  )
+    </div>
+  </section>
 }
 
 export function AboutPage() {

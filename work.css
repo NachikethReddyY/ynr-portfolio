@@ -139,7 +139,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #work a:is(:hover, :focus-visible) :is(.work-reply, .totals text) {
+  #work a:is(:hover, :focus-visible) .totals text {
     animation: appear .36s ease-out backwards;
   }
   #work a:is(:hover, :focus-visible) .totals text:nth-child(2) { animation-delay: .12s }
@@ -366,4 +366,44 @@ ul.work-window {
     text-align: left;
     font-size: 12px;
   }
+}
+
+.case-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--blue);
+}
+#work .case-label { margin-left: auto }
+.agni-case .case-label:hover, #work a:hover .case-label { text-decoration: underline; text-underline-offset: 4px }
+.agni-case .case-label svg { width: 17px }
+.agni-case .page-heading { margin-top: 26px }
+.agni-case .primary { margin-top: 24px }
+.agni-case img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 32px #08091b30 }
+.agni-case a:has(img) { display: block; cursor: zoom-in }
+.case-screen {
+  padding: 5%;
+  background: #345cfa radial-gradient(#b7cbff88 1px, transparent 1.5px) center / 19px 19px;
+  border-radius: 22px;
+}
+.case-meta, .case-changes, .case-brief { display: grid; gap: 32px; border-bottom: 1px solid var(--line) }
+.case-meta { grid-template-columns: repeat(3, 1fr); padding-block: 32px }
+.case-meta dt { color: var(--muted); font: 14px var(--mono); margin-bottom: 7px }
+.case-meta dd { font-weight: 560; font-size: 17px; letter-spacing: -.02em }
+.case-changes, .case-brief { grid-template-columns: 1fr 1.8fr; padding-block: clamp(44px, 6vw, 80px) }
+.case-changes section + section { margin-top: 38px }
+.case-changes h3 { font-size: clamp(23px, 2.15vw, 30px); letter-spacing: -.035em; font-weight: 620 }
+.agni-case section p { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--muted); letter-spacing: -.012em; margin-block: 12px; max-width: 62ch }
+.case-brief { grid-template-columns: 1fr 1.2fr; align-items: center; gap: 7%; margin-bottom: 36px }
+.case-brief img { border: 1px solid var(--line); border-radius: 4px }
+@media(max-width: 760px) {
+  .case-meta, .case-changes, .case-brief { grid-template-columns: 1fr; gap: 24px }
+  .case-meta { gap: 16px }
+  .case-meta dt { margin-bottom: 3px }
+  .case-screen { padding: 3%; border-radius: 12px }
+  .agni-case img { border-radius: 5px }
+  .agni-case { padding-bottom: 104px }
 }

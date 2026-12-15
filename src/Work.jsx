@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { AppWindow, BrainCircuit, GitPullRequest, Globe, Search, Terminal, X } from 'lucide-react'
+import { AppWindow, ArrowLeft, ArrowRight, BrainCircuit, GitPullRequest, Globe, Search, Terminal, X } from 'lucide-react'
 import '../work.css'
 
 const folder = (<svg className="work-folder" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true">
@@ -22,24 +22,13 @@ const agni = (<>
   </defs>
   <use href="#sky-cloud" x="-44" y="256"/>
   <use href="#sky-cloud" x="450" y="102"/>
-  <use href="#sky-star" x="62" y="78"/>
-  <use href="#sky-star" x="516" y="242"/>
-  <use href="#sky-star" transform="translate(412 298) scale(.6)"/>
-  <path fill="#b7cbff" d="M169 24h6v6h-6zM42 143h6v6h-6zM518 163h7v7h-7zM74 286h5v5h-5z"/>
-  <g className="work-foreground">
-    <g stroke="#14162a" strokeWidth="3">
-      <rect x="110" y="65" width="368" height="220" fill="#15172c"/>
-      <rect x="102" y="57" width="368" height="220" fill="#fffefa"/>
-      <path fill="#d4dfff" d="M102 57h368v42H102z"/>
-      <path d="M408 84h13m13-12 12 12m0-12-12 12" fill="none"/>
-    </g>
-    <path fill="#284efa" transform="translate(120 65) scale(2)" d="M4 0h2v2h2v2h1v3h1V5h1v2h1v4h-1v1H9v1H3v-1H1v-2H0V6h1V4h1v2h1V5h1V3h1V2H4Z"/>
-    <text x="154" y="85" fontWeight="800" fontSize="20">Agni Bot</text>
-    <path fill="#284efa" d="M238 121h204v46H238z"/>
-    <text fill="white" x="255" y="151">What did I miss?</text>
-    <g className="work-reply"><path fill="#ebeef6" d="M128 184h278v68H128z"/>
-    <text x="145" y="211" fontWeight="800">Morning brief</text>
-    <text x="145" y="236">Your demo moved to 2 pm.</text></g>
+  <use href="#sky-star" x="76" y="40"/>
+  <use href="#sky-star" x="531" y="282"/>
+  <use href="#sky-star" transform="translate(248 296) scale(.6)"/>
+  <path fill="#b7cbff" d="M169 24h6v6h-6zM24 143h6v6h-6zM549 163h7v7h-7zM74 286h5v5h-5z"/>
+  <g className="work-foreground work-glass">
+    <image href="/projects/agni-home.jpg" x="49" y="68" width="478" height="188"/>
+    <image href="/projects/agni-express.jpg" x="328" y="123" width="165" height="171" transform="rotate(6 410 208)"/>
   </g></>)
 
 const signal = [6, 13, 8, 19, 28, 45, 25, 12, 17, 33, 22, 14, 7, 16, 22, 42, 57, 29, 18, 12, 25, 18, 11, 6, 13, 24, 36, 23, 15, 8, 5]
@@ -132,6 +121,7 @@ const projects = [
   {
     name: 'Agni Bot',
     repo: 'AgniAnt/AgniBot',
+    to: '/work/agni-bot',
     description: 'A self-hosted chat app for AI agents. I built streaming replies and shared tasks, and improved how agents recall past chats.',
     art: agni,
     color: '#345cfa',
@@ -162,16 +152,18 @@ const projects = [
 function FeaturedProjects() {
   return (
     <div className="work-grid">
-      {projects.map(({ name, repo, color, art, description }) => (
-        <a key={repo} className="work-card" href={`https://github.com/${repo}`} target="_blank" rel="noopener noreferrer">
+      {projects.map(({ name, repo, to, color, art, description }) => {
+        const content = <>
           <svg className="work-art" viewBox="0 0 576 336" fill="#141418" style={{ background: color }} aria-hidden="true">
             {art}
           </svg>
-          <h3>{name} {arrow}</h3>
+          <h3>{name} {to ? <span className="case-label">Case study <ArrowRight size={16}/></span> : arrow}</h3>
           <p>{description}</p>
-          <span className="sr-only">View {name} on GitHub</span>
-        </a>
-      ))}
+          {!to && <span className="sr-only">View {name} on GitHub</span>}
+        </>
+        return to ? <Link key={repo} className="work-card" to={to}>{content}</Link>
+          : <a key={repo} className="work-card" href={`https://github.com/${repo}`} target="_blank" rel="noopener noreferrer">{content}</a>
+      })}
     </div>
   )
 }
@@ -358,4 +350,61 @@ export function WorkPage() {
       </section>
     </div>
   )
+}
+
+const changes = [
+  {
+    title: 'Streaming the first words',
+    detail: 'The chat waited 800 ms before showing new text. I removed that delay on the web and Mac. If the agent switches to a tool call mid-sentence, the client clears its unfinished reply so it doesn’t look like a final answer.',
+    pr: 40,
+  },
+  {
+    title: 'Giving tasks a home outside chat',
+    detail: 'A task can disappear under dozens of messages. I built a shared workspace with Today and calendar views. You can break work into subtasks, set reminders and check the activity history to see what the agent has done.',
+    pr: 23,
+  },
+  {
+    title: 'Finding the missing memories',
+    detail: 'The app rejected every semantic search result. It checked for a score of 0.15 after combining ranked lists, where even the best result scored about 0.033. I moved the check before the merge and added regression tests. I also fixed a summary bug that discarded the newest messages first.',
+    pr: 37,
+  },
+]
+
+export function AgniBotPage() {
+  const repo = 'https://github.com/AgniAnt/AgniBot'
+  return <article className="wrap page agni-case">
+    <Link className="case-label" to="/work"><ArrowLeft size={17}/> All work</Link>
+    <header className="page-heading">
+      <h1>Agni Bot</h1>
+      <p>Agni Bot is a self-hosted chat app where each AI assistant has its own memory. On our team, I worked on what happens while you wait for an answer and what the assistant remembers when you come back.</p>
+      <a className="pill primary" href={repo} target="_blank" rel="noopener noreferrer">View on GitHub {arrow}</a>
+    </header>
+    <a className="case-screen" href="/projects/agni-home.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/projects/agni-home.jpg" alt="Agni Bot’s chat window with a new assistant introducing itself and sharing a morning brief. Open full size." width="1280" height="504"/>
+    </a>
+    <dl className="case-meta">
+      <div><dt>Project</dt><dd>Team project · 2026</dd></div>
+      <div><dt>Clients</dt><dd>React, TypeScript, SwiftUI</dd></div>
+      <div><dt>Server</dt><dd>Bun, WebSocket, SQLite</dd></div>
+    </dl>
+    <section className="case-changes">
+      <h2>What I built</h2>
+      <div>{changes.map(({title, detail, pr}) =>
+        <section key={pr}>
+          <h3>{title}</h3>
+          <p>{detail}</p>
+          <a className="case-label" href={repo + '/pull/' + pr} target="_blank" rel="noopener noreferrer">Pull request #{pr} {arrow}</a>
+        </section>)}</div>
+    </section>
+    <section className="case-brief">
+      <div>
+        <h2>The Agni Express</h2>
+        <p>I also built a demo for a daily briefing. I gave it the layout of a morning newspaper, with a masthead, the local weather and a painting to open the edition. Here, Monet’s sunrise sets the scene for a short story about the origins of Impressionism.</p>
+      </div>
+      <a href="/projects/agni-express.jpg" target="_blank" rel="noopener noreferrer">
+        <img src="/projects/agni-express.jpg" width="1082" height="1118" loading="lazy" alt="The Agni Express morning edition featuring Monet’s Impression, Sunrise. Open full size."/>
+      </a>
+    </section>
+    <Link className="case-label" to="/work"><ArrowLeft size={17}/> All work</Link>
+  </article>
 }

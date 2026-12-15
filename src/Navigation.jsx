@@ -16,6 +16,7 @@ const pages = [
 const exploration = [...pages, { label:'Read an article', to:'/writing/$slug' }]
 const shortcuts = [
   ...pages,
+  {label:'Agni Bot case study', to:'/work/agni-bot', icon:Folder, terms:'project AI chat streaming tasks memory'},
   ...profiles.map(({name, href}) => ({label: name, href, terms: name === 'Email' ? 'contact' : '', icon: name === 'Email' ? Mail : ArrowUpRight})),
   ...articles.map(({slug,title}) => ({label:title, icon:BookOpen, to:'/writing/$slug', params:{slug}})),
 ]
